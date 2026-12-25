@@ -165,7 +165,7 @@ ai-security-digest/
 
 ### IngestionStack
 - EventBridge Scheduler: daily cron (configurable)
-- Step Functions Express Workflow — cheaper than Standard for short executions
+- Step Functions Standard Workflow — Express is capped at 5 minutes, which the processor's sequential Bedrock calls can exceed
 - 4 scraper Lambdas (Node 22, arm64, 256MB, 5min timeout)
 - IAM: least-privilege per Lambda (scoped to only the S3 prefix it writes to)
 
@@ -195,7 +195,7 @@ ai-security-digest/
 | **Security** | KMS encryption at rest, TLS in transit, least-privilege IAM per Lambda, no hardcoded secrets, X API key in Secrets Manager, CDK NAG AwsSolutionsChecks |
 | **Reliability** | Step Functions retries + catch states, Lambda DLQs, S3 versioning, idempotent scraper design |
 | **Performance Efficiency** | arm64 Lambdas, parallel scrape state in Step Functions, S3 for state hand-off between steps |
-| **Cost Optimization** | Express Workflows, S3 lifecycle policies, Budget alarm, arm64 savings, Bedrock pay-per-token |
+| **Cost Optimization** | S3 lifecycle policies, Budget alarm, arm64 savings, Bedrock pay-per-token |
 | **Operational Excellence** | Structured JSON logs, X-Ray tracing, CloudWatch Dashboard, source config in S3 (no redeploy) |
 
 ---
@@ -224,7 +224,7 @@ All rule suppressions documented with `reason` strings inline in the stack code.
 | Service | Est. Cost/month |
 |---|---|
 | Lambda (all functions) | ~$0.10 |
-| Step Functions Express | ~$0.01 |
+| Step Functions Standard | ~$0.01 |
 | Bedrock Claude Sonnet 4.6 | ~$2–8 (depends on article volume) |
 | S3 | ~$0.05 |
 | SES | ~$0.00 (under free tier for low volume) |

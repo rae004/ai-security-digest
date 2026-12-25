@@ -162,7 +162,7 @@ The filter Lambda maintains a 7-day rolling window of sent article IDs in `diges
 | Runtime | Node.js 22.x (all Lambdas) |
 | IaC | AWS CDK v2 (`aws-cdk-lib` ^2.248) |
 | AI | AWS Bedrock — Claude Haiku 4.5 (`us.anthropic.claude-haiku-4-5-20251001-v1:0`) |
-| Orchestration | AWS Step Functions (Express Workflow) |
+| Orchestration | AWS Step Functions (Standard Workflow) |
 | Scheduler | EventBridge Scheduler (L2) |
 | Email | Amazon SES |
 | Config | SSM Parameter Store |
